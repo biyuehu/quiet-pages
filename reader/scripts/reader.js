@@ -140,12 +140,14 @@ function recalcLayout(preserveRatio = true) {
 	}
 
 	const prevRatio = totalPages > 1 ? currentPage / (totalPages - 1) : 0;
-	const viewportWidth = Math.max(240, Math.floor(el.viewport.clientWidth));
-	const gap = viewportWidth < 520 ? 32 : 64;
+	const viewportStyle = getComputedStyle(el.viewport);
+	const padX = parseFloat(viewportStyle.paddingLeft) + parseFloat(viewportStyle.paddingRight);
+	const colWidth = Math.max(220, Math.floor(el.viewport.clientWidth - padX));
+	const gap = colWidth < 520 ? 32 : 64;
 
-	document.documentElement.style.setProperty('--col-width', `${viewportWidth}px`);
+	document.documentElement.style.setProperty('--col-width', `${colWidth}px`);
 	document.documentElement.style.setProperty('--col-gap', `${gap}px`);
-	colStride = viewportWidth + gap;
+	colStride = colWidth + gap;
 
 	void el.columns.offsetWidth;
 	const scrollW = el.columns.scrollWidth;

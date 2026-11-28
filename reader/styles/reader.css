@@ -300,11 +300,13 @@ body.chrome-hidden #bottom-bar {
 	max-width: var(--reader-max-width);
 	height: calc(100% - 96px);
 	margin: 48px 24px;
+	padding: 0 6px;
 	overflow: hidden;
 	position: relative;
 }
 
 #reader-columns {
+	width: var(--col-width);
 	height: 100%;
 	column-width: var(--col-width);
 	column-gap: var(--col-gap);
@@ -951,7 +953,7 @@ mark.hl.has-note:not(.hl-shape-underline) {
 		display: none;
 	}
 	#reader-viewport {
-		margin: 44px 16px;
+		margin: 44px 12px;
 		height: calc(100% - 88px);
 	}
 	.page-arrow {
