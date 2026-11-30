@@ -5,6 +5,7 @@
 	"description": "Quiet Pages Markdown Vault",
 	"scripts": {
 		"lint": "npx markdownlint-cli \"**/*.md\"",
-		"lint:fix": "npx markdownlint-cli \"**/*.md\" --fix"
+		"lint:fix": "npx markdownlint-cli \"**/*.md\" --fix",
+		"diff": "node scripts/md-diff.mjs"
 	}
 }
