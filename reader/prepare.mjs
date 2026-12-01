@@ -1,10 +1,13 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "..");
 const SOURCE_DIR = path.resolve(__dirname, "../fiction/lost-poem");
 const CONTENT_DIR = path.join(__dirname, "content");
+const REPO_URL = "https://github.com/biyuehu/quiet-pages";
 
 function naturalCompare(a, b) {
 	return a.localeCompare(b, "en", { numeric: true, sensitivity: "base" });
@@ -46,14 +49,69 @@ function countChars(markdown) {
 	return plain.replace(/\s+/g, "").length;
 }
 
+const CHAPTER_FILE_RE = /^[A-E][0-9]\.md$/;
+
+function buildHistoryData() {
+	try {
+		const raw = execFileSync(
+			"git",
+			[
+				"-c",
+				"core.quotePath=false",
+				"log",
+				"-n",
+				"80",
+				"--date=iso-strict",
+				"--numstat",
+				"--format====%H|%h|%aI|%s===",
+				"--",
+				"fiction/lost-poem/*.md",
+				":!fiction/lost-poem/README.md",
+				":!fiction/lost-poem/references/**",
+			],
+			{ cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 10 * 1024 * 1024 },
+		);
+
+		const commits = [];
+		let current = null;
+
+		for (const line of raw.split(/\r?\n/)) {
+			if (line.startsWith("===") && line.endsWith("===")) {
+				const inner = line.slice(3, -3);
+				const [hash, shortHash, date, ...msgParts] = inner.split("|");
+				current = {
+					hash,
+					shortHash,
+					date,
+					message: msgParts.join("|"),
+					url: `${REPO_URL}/commit/${hash}`,
+					files: [],
+				};
+				commits.push(current);
+			} else if (current && line.trim()) {
+				const [addedStr, deletedStr, filePath] = line.split("\t");
+				if (!filePath || path.posix.dirname(filePath) !== "fiction/lost-poem") continue;
+				const name = path.posix.basename(filePath);
+				if (!CHAPTER_FILE_RE.test(name)) continue;
+				const chapterId = path.posix.basename(filePath, ".md");
+				current.files.push({
+					name,
+					chapterId,
+					added: Number.parseInt(addedStr, 10) || 0,
+					deleted: Number.parseInt(deletedStr, 10) || 0,
+				});
+			}
+		}
+
+		return commits.filter((c) => c.files.length > 0);
+	} catch {
+		return [];
+	}
+}
+
 async function prepare() {
 	const chapterFiles = (await fs.readdir(SOURCE_DIR, { withFileTypes: true }))
-		.filter(
-			(e) =>
-				e.isFile() &&
-				e.name.endsWith(".md") &&
-				e.name.toLowerCase() !== "readme.md",
-		)
+		.filter((e) => e.isFile() && CHAPTER_FILE_RE.test(e.name))
 		.map((e) => e.name)
 		.sort(naturalCompare);
 
@@ -153,9 +211,21 @@ async function prepare() {
 			</div>
 		</section>
 
-		<section class="cover-toc">
-			<h2 class="cover-toc-title">章节目录</h2>
-			${chapterGroupsHtml}
+		<section class="cover-tabs-wrap">
+			<div class="cover-tabs" role="tablist" aria-label="视图切换">
+				<button class="cover-tab active" data-tab="toc" role="tab" aria-selected="true">章节目录</button>
+				<button class="cover-tab" data-tab="history" role="tab" aria-selected="false">更新记录</button>
+			</div>
+
+			<div id="tab-toc" class="cover-tab-panel">
+				${chapterGroupsHtml}
+			</div>
+
+			<div id="tab-history" class="cover-tab-panel hidden">
+				<div id="history-timeline" class="history-timeline">
+					<p class="history-hint">正在加载更新记录…</p>
+				</div>
+			</div>
 		</section>
 
 		<footer class="cover-footer">
@@ -172,6 +242,13 @@ async function prepare() {
 </html>
 `;
 	await fs.writeFile(path.join(CONTENT_DIR, "index.html"), indexHtml, "utf8");
+
+	await fs.mkdir(path.join(CONTENT_DIR, "data"), { recursive: true });
+	await fs.writeFile(
+		path.join(CONTENT_DIR, "data", "history.json"),
+		JSON.stringify({ generatedAt: new Date().toISOString(), commits: buildHistoryData() }, null, 2),
+		"utf8",
+	);
 
 	for (const assetDir of ["styles", "scripts"])
 		await fs.cp(

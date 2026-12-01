@@ -20,6 +20,7 @@ template = "templates/default.html"
 assets = [
   "styles/**/*",
   "scripts/**/*",
+  "data/**/*",
   "index.html",
   "404.html",
   "favicon.svg",
