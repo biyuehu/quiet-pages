@@ -14,8 +14,10 @@ function naturalCompare(a, b) {
 }
 
 function extractTitleAndBody(rawMarkdown, fallbackId) {
-	const normalized = rawMarkdown.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
-	const lines = normalized.split("\n");
+	const lines = rawMarkdown
+		.replace(/^\uFEFF/, "")
+		.replace(/\r\n/g, "\n")
+		.split("\n");
 	let title = fallbackId;
 	let bodyStart = 0;
 
@@ -37,7 +39,7 @@ function extractTitleAndBody(rawMarkdown, fallbackId) {
  * Strip common Markdown syntax and count visible non-whitespace characters.
  */
 function countChars(markdown) {
-	const plain = markdown
+	return markdown
 		.replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
 		.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
 		.replace(/```[\s\S]*?```/g, (m) => m.replace(/```[^\n]*\n?|```/g, ""))
@@ -45,8 +47,8 @@ function countChars(markdown) {
 		.replace(/^\s*([-*_])(?:\s*\1){2,}\s*$/gm, "")
 		.replace(/^\s{0,3}(?:#{1,6}\s+|>\s*|[-*+]\s+|\d+\.\s+)/gm, "")
 		.replace(/[*_~]+/g, "")
-		.replace(/<[^>]+>/g, "");
-	return plain.replace(/\s+/g, "").length;
+		.replace(/<[^>]+>/g, "")
+		.replace(/\s+/g, "").length;
 }
 
 const CHAPTER_FILE_RE = /^[A-E][0-9]\.md$/;
@@ -90,7 +92,8 @@ function buildHistoryData() {
 				commits.push(current);
 			} else if (current && line.trim()) {
 				const [addedStr, deletedStr, filePath] = line.split("\t");
-				if (!filePath || path.posix.dirname(filePath) !== "fiction/lost-poem") continue;
+				if (!filePath || path.posix.dirname(filePath) !== "fiction/lost-poem")
+					continue;
 				const name = path.posix.basename(filePath);
 				if (!CHAPTER_FILE_RE.test(name)) continue;
 				const chapterId = path.posix.basename(filePath, ".md");
@@ -246,7 +249,11 @@ async function prepare() {
 	await fs.mkdir(path.join(CONTENT_DIR, "data"), { recursive: true });
 	await fs.writeFile(
 		path.join(CONTENT_DIR, "data", "history.json"),
-		JSON.stringify({ generatedAt: new Date().toISOString(), commits: buildHistoryData() }, null, 2),
+		JSON.stringify(
+			{ generatedAt: new Date().toISOString(), commits: buildHistoryData() },
+			null,
+			2,
+		),
 		"utf8",
 	);
 
