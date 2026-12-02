@@ -6,6 +6,8 @@
 	"scripts": {
 		"lint": "npx markdownlint-cli \"**/*.md\"",
 		"lint:fix": "npx markdownlint-cli \"**/*.md\" --fix",
-		"diff": "node scripts/md-diff.mjs"
+		"diff": "node scripts/md-diff.mjs",
+		"dev": "cd reader && npm run dev",
+		"build": "cd reader && npm run build"
 	}
 }
