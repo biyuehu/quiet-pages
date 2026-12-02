@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="$if(language)$$language$$else$$site_language$$endif$">
+
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 	<title>$if(title)$$title$ · $site_title$$else$$site_title$$endif$</title>
-	<link rel="icon" href="favicon.svg" type="image/svg+xml" />
-	<link rel="stylesheet" href="styles/reader.css" />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="stylesheet" href="/styles/reader.css" />
 </head>
+
 <body data-theme="paper" data-mode="paginated">
 	<div id="app">
 		<!-- Top Hover Trigger -->
@@ -28,7 +30,8 @@
 			<div class="bar-right">
 				<button id="btn-notes" class="icon-btn" title="划线与笔记 (N)" aria-label="笔记">
 					<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
-						<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" stroke-linecap="round"
+							stroke-linejoin="round" />
 					</svg>
 					<span class="btn-label">笔记</span>
 					<span id="notes-badge" class="badge hidden">0</span>
@@ -36,7 +39,8 @@
 				<button id="btn-settings" class="icon-btn" title="阅读设置 (S)" aria-label="设置">
 					<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
 						<circle cx="12" cy="12" r="3" />
-						<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+						<path
+							d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
 					</svg>
 					<span class="btn-label">排版</span>
 				</button>
@@ -219,7 +223,8 @@
 				</div>
 
 				<div class="setting-tips">
-					<p>快捷键：<code>←</code> / <code>→</code> 或 <code>Space</code> 翻页，<code>M</code> 目录，<code>N</code> 笔记，<code>S</code> 排版。</p>
+					<p>快捷键：<code>←</code> / <code>→</code> 或 <code>Space</code> 翻页，<code>M</code> 目录，<code>N</code>
+						笔记，<code>S</code> 排版。</p>
 				</div>
 			</div>
 		</aside>
@@ -227,14 +232,12 @@
 		<div id="toast" class="toast hidden"></div>
 	</div>
 
-	<div id="mopress-meta" class="hidden"
-		data-book-title="$site_title$"
-		data-chapter-title="$if(title)$$title$$else$$site_title$$endif$"
-		data-current="$current$"
-		data-prev="$if(prev)$$prev.location$$endif$"
-		data-next="$if(next)$$next.location$$endif$">
+	<div id="mopress-meta" class="hidden" data-book-title="$site_title$"
+		data-chapter-title="$if(title)$$title$$else$$site_title$$endif$" data-current="$current$"
+		data-prev="$if(prev)$$prev.location$$endif$" data-next="$if(next)$$next.location$$endif$">
 	</div>
 
 	<script type="module" src="scripts/reader.js"></script>
 </body>
+
 </html>

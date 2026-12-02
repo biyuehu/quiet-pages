@@ -112,6 +112,23 @@ function buildHistoryData() {
 	}
 }
 
+/**
+ * Preserve blank lines as explicit scene/pause gaps while turning single newlines into paragraphs.
+ */
+function formatBody(body) {
+	return body
+		.split(/\n\s*\n+/)
+		.map((group) =>
+			group
+				.split("\n")
+				.map((line) => line.trimEnd())
+				.filter(Boolean)
+				.join("\n\n"),
+		)
+		.filter(Boolean)
+		.join('\n\n<div class="para-gap" aria-hidden="true"></div>\n\n');
+}
+
 async function prepare() {
 	const chapterFiles = (await fs.readdir(SOURCE_DIR, { withFileTypes: true }))
 		.filter((e) => e.isFile() && CHAPTER_FILE_RE.test(e.name))
@@ -134,11 +151,7 @@ async function prepare() {
 
 		await fs.writeFile(
 			path.join(CONTENT_DIR, fileName),
-			`---\ntitle: ${title}\ncharCount: ${charCount}\n---\n\n${body
-				.split(/\n+/)
-				.map((line) => line.trimEnd())
-				.filter(Boolean)
-				.join("\n\n")}\n`,
+			`---\ntitle: ${title}\ncharCount: ${charCount}\n---\n\n${formatBody(body)}\n`,
 			"utf8",
 		);
 
